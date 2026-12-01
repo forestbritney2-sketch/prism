@@ -115,7 +115,10 @@ test('all DOM selectors and asset paths in dist/index.html match JS and CSS modu
       }
     }
   }
-  assert.ok(fs.existsSync(new URL('./dist/assets/xiangxiang.jpg', import.meta.url)));
+  assert.match(html, /src="\.\/assets\/portfolio\/seabirds\.webp"/);
+  assert.ok(fs.existsSync(new URL('./dist/assets/portfolio/seabirds.webp', import.meta.url)));
+  assert.doesNotMatch(html, /xiangxiang\.jpg/);
+  assert.equal(fs.existsSync(new URL('./dist/assets/xiangxiang.jpg', import.meta.url)), false);
 });
 test('flow chapter anchors clear fixed controls and still respect scroll boundaries', () => {
   const metrics = {

@@ -183,21 +183,15 @@
   .about-lead, .editorial-body, .contact-intro { font-size: 1rem; line-height: 1.65; }
   .about-lead { letter-spacing: 0.025em; }
 
-  .glass-portrait-frame {
-    width: min(100%, clamp(12rem, 65vw, 19rem));
+  .about-photo-frame {
+    width: min(100%, 32rem);
     max-width: none;
-    padding: 9px;
+    padding: 9px 9px 4px;
     border-radius: 17px;
     justify-self: start;
   }
-  .portrait-photo-window { border-radius: 9px; }
-  .portrait-meta { margin-top: 7px; }
-  .portrait-name { flex-wrap: wrap; gap: 0 0.5rem; }
-  .portrait-index { display: none; }
-
-  .travel-preview { max-width: 28rem; margin: 12px 0 0; font-size: 1rem; }
-  .travel-preview img { height: clamp(64px, 10svh, 105px); }
-  .travel-preview > span:last-child { display: flex; align-items: center; min-height: 44px; }
+  .about-photo-window { border-radius: 9px; }
+  .about-photo-caption a { min-height: 44px; }
   .text-link, .drawing-link { min-height: 44px; font-size: 1rem; }
 
   .works-glass-stack { margin-top: 1rem; }

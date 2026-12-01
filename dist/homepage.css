@@ -175,28 +175,29 @@
 /* Chapter 04: About Me */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(270px, 0.92fr) minmax(320px, 1.08fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(32px, 5.2vw, 80px);
   align-items: center;
 }
 
-.glass-portrait-frame {
-  padding: 13px 13px 15px;
+.about-photo-frame {
+  margin: 0;
+  padding: 13px 13px 7px;
   width: 100%;
-  max-width: min(100%, calc(45svh * 1.34 + 26px));
+  max-width: min(100%, calc(48svh * 4 / 3 + 26px));
   justify-self: center;
 }
 
-.portrait-photo-window {
+.about-photo-window {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 1074;
+  aspect-ratio: 4 / 3;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
 }
 
-.portrait-photo {
+.about-photo {
   display: block;
   width: 100%;
   height: 100%;
@@ -205,11 +206,11 @@
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-portrait-frame:hover .portrait-photo {
+.about-photo-frame:hover .about-photo {
   transform: scale(1.022);
 }
 
-.portrait-prism-gleam {
+.about-photo-gleam {
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -222,39 +223,24 @@
   pointer-events: none;
 }
 
-.portrait-meta {
+.about-photo-caption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-top: 13px;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 4px;
   padding: 0 5px;
-}
-
-.portrait-name {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.portrait-name strong {
+  color: var(--editorial-ink);
   font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  white-space: nowrap;
 }
 
-.portrait-name span {
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #7c728c;
-}
-
-.portrait-index {
-  font-size: 7.5px;
-  letter-spacing: 1.8px;
-  color: #887d98;
+.about-photo-caption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
 }
 
 .about-lead {
@@ -274,30 +260,6 @@
   max-width: 34em;
 }
 
-.travel-preview {
-  display: grid;
-  gap: 6px;
-  max-width: 21rem;
-  margin: 14px 0 17px;
-  color: #463a5a;
-  font-size: 0.875rem;
-}
-
-.travel-preview-images {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr 1fr;
-  gap: 7px;
-}
-
-.travel-preview img {
-  display: block;
-  width: 100%;
-  height: clamp(48px, 9svh, 86px);
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.travel-preview:hover > span:last-child,
 .drawing-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -639,9 +601,9 @@
   .chapter-eyebrow {
     margin-bottom: 12px;
   }
-  .glass-portrait-frame {
-    max-width: min(100%, calc(40svh * 1.34 + 24px));
-    padding: 10px 10px 12px;
+  .about-photo-frame {
+    max-width: min(100%, calc(42svh * 4 / 3 + 20px));
+    padding: 10px 10px 5px;
   }
   .about-lead {
     font-size: 13.5px;
@@ -667,7 +629,7 @@
   .primary-nav > a::after,
   .menu-toggle > span,
   [data-glass-card],
-  .portrait-photo,
+  .about-photo,
   .write-mail,
   .copy-email {
     transition: none;

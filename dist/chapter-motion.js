@@ -93,8 +93,8 @@ function invalidateMetrics() {
 addEventListener('resize', invalidateMetrics);
 addEventListener('scroll', syncIfFallback, { passive: true });
 document.fonts?.ready.then(invalidateMetrics);
-const portraitImg = document.querySelector('.portrait-photo');
-if (portraitImg && !portraitImg.complete) portraitImg.addEventListener('load', invalidateMetrics, { once: true });
+const aboutPhoto = document.querySelector('.about-photo');
+if (aboutPhoto && !aboutPhoto.complete) aboutPhoto.addEventListener('load', invalidateMetrics, { once: true });
 
 // Subtle iridescent specular highlight and gentle 3D tilt on frosted-glass cards.
 const canHover = matchMedia('(hover: hover)');
@@ -104,7 +104,7 @@ for (const card of glassCards) {
     const rect = card.getBoundingClientRect();
     const nx = (event.clientX - rect.left) / Math.max(1, rect.width);
     const ny = (event.clientY - rect.top) / Math.max(1, rect.height);
-    const tiltMax = card.classList.contains('glass-portrait-frame') ? 3.2 : 2.0;
+    const tiltMax = card.classList.contains('about-photo-frame') ? 3.2 : 2.0;
     card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
     card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
     card.style.setProperty('--rx', `${((0.5 - ny) * tiltMax * 2).toFixed(2)}deg`);
