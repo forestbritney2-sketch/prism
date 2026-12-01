@@ -1,0 +1,99 @@
+/* Immersive sticky stage for Chapters 04–06, unified with Chapters 00–03. */
+html {
+  scroll-behavior: auto;
+}
+
+.reading-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 76% 62%, var(--page-tint, #dbd2ef), transparent 66%),
+    radial-gradient(ellipse at 15% 90%, var(--page-wash, #d6e6e9), transparent 65%),
+    linear-gradient(135deg, #f9f8fa, #f3f1f6);
+}
+
+#stage,
+.fallback {
+  z-index: 1;
+}
+
+#homepage {
+  overflow-anchor: none;
+}
+
+.endnote {
+  display: none;
+}
+
+body.story-immersive .ending-copy,
+body.story-immersive .chapter-copy {
+  transition: none;
+}
+
+.story-track {
+  position: relative;
+  z-index: 3;
+}
+
+.story-inner {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+/* Active when JS runs and prefers-reduced-motion is no-preference */
+body.story-immersive .story-track {
+  height: 400svh;
+  margin-top: -100svh;
+}
+
+body.story-immersive .story-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+body.story-immersive .story-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 84px 11vw 76px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+body.story-immersive .story-inner {
+  will-change: transform;
+}
+
+@media (max-width: 1050px) and (min-width: 701px) {
+  body.story-immersive .story-chapter {
+    padding: 82px 8.5vw 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-track {
+    height: auto !important;
+    margin-top: 0 !important;
+  }
+  .story-viewport {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .story-chapter {
+    position: relative !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .story-inner {
+    transform: none !important;
+  }
+}

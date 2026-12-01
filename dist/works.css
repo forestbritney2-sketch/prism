@@ -1,0 +1,81 @@
+.portfolio {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 5vw, 3.5rem) 5rem;
+}
+
+.portfolio-nav,
+.portfolio-heading nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem 1.5rem;
+}
+
+.portfolio-heading nav {
+  justify-content: flex-start;
+  margin-top: 1.25rem;
+}
+
+.portfolio-heading,
+.portfolio-project,
+.portfolio-gallery {
+  padding-bottom: clamp(1.75rem, 5vw, 3.75rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.portfolio-project,
+.portfolio-gallery {
+  padding-top: clamp(1.75rem, 5vw, 3.75rem);
+  scroll-margin-top: 1rem;
+}
+
+.portfolio-project {
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.portfolio h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+
+.project-copy p,
+.portfolio figcaption { color: var(--muted); }
+.project-copy .project-kind { font-size: 0.875rem; margin: 0 0 0.3rem; }
+
+.portfolio figure { min-width: 0; margin: 0; }
+.portfolio figure a {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.portfolio figure a:hover { border-color: var(--accent); }
+.portfolio figure img { display: block; width: 100%; height: auto; border-radius: 0.35rem; }
+.portfolio figure .training-image { width: min(100%, 22rem); }
+.portfolio figcaption { margin-top: 0.55rem; font-size: 0.875rem; }
+
+.drawing-grid,
+.travel-grid {
+  display: grid;
+  gap: clamp(0.7rem, 2.5vw, 1.5rem);
+}
+
+.drawing-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.drawing-grid figure img { width: min(100%, 23rem); }
+.travel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 43rem) {
+  .portfolio-nav, .portfolio-heading nav { gap: 0 1rem; }
+  .portfolio-heading nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .portfolio-project { grid-template-columns: 1fr; }
+  .travel-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+}

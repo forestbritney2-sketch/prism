@@ -1,0 +1,8 @@
+node_modules/
+*.tar.gz
+.openai/
+qa/
+dist/notes/
+dist/.notes-build-*/
+/审核文案.md
+notes/**/.*/

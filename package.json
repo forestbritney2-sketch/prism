@@ -1,0 +1,24 @@
+{
+  "name": "glass-scroll-prototype",
+  "version": "1.1.0",
+  "description": "A glass sculpture and jellyfish scroll narrative for a personal homepage",
+  "scripts": {
+    "prestart": "npm run notes:build",
+    "start": "node server.mjs",
+    "notes:build": "node scripts/build-notes.mjs",
+    "check": "node --check dist/app.js && node --check dist/motion.js && node --check dist/jellyfish.js && node --check dist/interaction.js && node --check dist/homepage.js && node --check dist/chapter-motion.js && node --check dist/chapter-timeline.js && node --check scripts/build-notes.mjs",
+    "test": "node --test motion.test.mjs interaction.test.mjs chapter-timeline.test.mjs notes.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@mdit/plugin-katex": "1.2.1",
+    "katex": "0.19.1",
+    "markdown-it": "15.0.3"
+  }
+}
