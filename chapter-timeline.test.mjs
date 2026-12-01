@@ -100,25 +100,12 @@ test('reduced motion keeps all reading chapters visible without drift', () => {
   }
 });
 
-test('all DOM selectors and asset paths in dist/index.html match JS and CSS modules', () => {
-  const html = fs.readFileSync(new URL('./dist/index.html', import.meta.url), 'utf8');
-  for (const file of ['app.js', 'homepage.js', 'chapter-motion.js']) {
-    const code = fs.readFileSync(new URL(`./dist/${file}`, import.meta.url), 'utf8');
-    for (const match of code.matchAll(/(?:querySelector|getElementById)\('([^']+)'\)/g)) {
-      const sel = match[1];
-      if (sel.startsWith('#')) {
-        const id = sel.slice(1).split(' ')[0];
-        assert.ok(html.includes(`id="${id}"`), `${file} expects #${id} in index.html`);
-      } else if (sel.startsWith('.')) {
-        const cls = sel.slice(1).split(/[\s.[]/)[0];
-        assert.ok(html.includes(cls), `${file} expects .${cls} in index.html`);
-      }
-    }
+test('old homepage and works page redirect to the new personal site', () => {
+  for (const file of ['index.html', 'works.html']) {
+    const html = fs.readFileSync(new URL('./dist/' + file, import.meta.url), 'utf8');
+    assert.ok(html.includes('https://britney2237.github.io/'));
+    assert.ok(html.includes('location.replace'));
   }
-  assert.match(html, /src="\.\/assets\/portfolio\/seabirds\.webp"/);
-  assert.ok(fs.existsSync(new URL('./dist/assets/portfolio/seabirds.webp', import.meta.url)));
-  assert.doesNotMatch(html, /xiangxiang\.jpg/);
-  assert.equal(fs.existsSync(new URL('./dist/assets/xiangxiang.jpg', import.meta.url)), false);
 });
 test('flow chapter anchors clear fixed controls and still respect scroll boundaries', () => {
   const metrics = {
