@@ -405,6 +405,11 @@
 }
 
 .work-previews li + li img { object-position: center 20%; }
+.work-preview img.work-preview-deskling {
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.3);
+}
+
 .work-preview strong,
 .work-preview small { display: block; }
 .work-preview strong {
